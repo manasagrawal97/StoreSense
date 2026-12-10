@@ -1,10 +1,12 @@
-var builder = WebApplication.CreateBuilder(args);
+using Microsoft.EntityFrameworkCore;
+using StoreSense.Infrastructure.Data;
 
-// Add services to the container.
+var builder = WebApplication.CreateBuilder(args);
+var connectionString = builder.Configuration.GetConnectionString("StoreSense") ?? throw new InvalidOperationException("Connection string 'StoreSense' is not found.");
 
 builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+builder.Services.AddDbContext<StoreSenseDbContext>(options => options.UseSqlServer(connectionString));
 
 var app = builder.Build();
 
